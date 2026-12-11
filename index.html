@@ -1,0 +1,284 @@
+# BOOKNEST-1
+My Personal Digital Library
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="BookNest - مكتبتك الإلكترونية الشخصية لاكتشاف الكتب وتنظيمها">
+
+    <title>BookNest | مكتبتي الشخصية</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- رأس الموقع -->
+    <header class="site-header">
+
+        <a href="#home" class="logo">
+            📚 BookNest
+        </a>
+
+        <nav aria-label="القائمة الرئيسية">
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#discover">اكتشف الكتب</a></li>
+                <li><a href="#library">مكتبتي</a></li>
+                <li><a href="#add-book">إضافة كتاب</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- الصفحة الرئيسية -->
+        <section class="hero" id="home">
+
+            <header class="hero-content">
+
+                <h1>عالمك من الكتب، في مكان واحد</h1>
+
+                <p>
+                    اكتشفي عوالم جديدة، نظّمي قراءاتك،
+                    واصنعي مكتبتك الخاصة.
+                </p>
+
+                <a href="#discover" class="main-button">
+                    اكتشفي الكتب
+                </a>
+
+            </header>
+
+        </section>
+
+
+        <!-- إحصائيات المكتبة -->
+        <section class="statistics" aria-label="إحصائيات المكتبة">
+
+            <article class="stat-card">
+                <h2>إجمالي الكتب</h2>
+                <output id="total-books">0</output>
+            </article>
+
+            <article class="stat-card">
+                <h2>قيد القراءة</h2>
+                <output id="reading-books">0</output>
+            </article>
+
+            <article class="stat-card">
+                <h2>كتب مكتملة</h2>
+                <output id="finished-books">0</output>
+            </article>
+
+        </section>
+
+
+        <!-- البحث في قاعدة بيانات Open Library -->
+        <section class="discover-section" id="discover">
+
+            <header>
+                <h2>اكتشفي كتبًا جديدة</h2>
+
+                <p>
+                    ابحثي عن الكتب في قاعدة بيانات Open Library
+                    وأضيفي اختياراتك إلى مكتبتك.
+                </p>
+            </header>
+
+            <form id="api-search-form" role="search">
+
+                <label for="api-search">
+                    اسم الكتاب أو المؤلف
+                </label>
+
+                <input
+                    type="search"
+                    id="api-search"
+                    name="query"
+                    placeholder="ابحثي عن كتاب..."
+                    required
+                >
+
+                <button type="submit" id="api-search-button">
+                    بحث
+                </button>
+
+            </form>
+
+            <p id="api-loading" role="status" aria-live="polite"></p>
+
+            <section
+                class="search-results"
+                id="search-results"
+                aria-label="نتائج البحث"
+            >
+
+                <!-- نتائج Open Library ستظهر هنا -->
+
+            </section>
+
+        </section>
+
+
+        <!-- المكتبة الشخصية -->
+        <section class="library-section" id="library">
+
+            <header>
+                <h2>مكتبتي الشخصية</h2>
+
+                <p>
+                    جميع الكتب التي اخترتِ الاحتفاظ بها.
+                </p>
+            </header>
+
+            <form class="library-controls" role="search">
+
+                <label for="search-input">
+                    البحث في مكتبتي
+                </label>
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="اسم الكتاب أو المؤلف..."
+                >
+
+                <label for="category-filter">
+                    التصنيف
+                </label>
+
+                <select id="category-filter">
+
+                    <option value="all">كل التصنيفات</option>
+                    <option value="روايات">روايات</option>
+                    <option value="تاريخ">تاريخ</option>
+                    <option value="فلسفة">فلسفة</option>
+                    <option value="علوم">علوم</option>
+                    <option value="أخرى">أخرى</option>
+
+                </select>
+
+                <label for="status-filter">
+                    حالة القراءة
+                </label>
+
+                <select id="status-filter">
+
+                    <option value="all">كل الحالات</option>
+                    <option value="لم أبدأ">لم أبدأ</option>
+                    <option value="أقرأ الآن">أقرأ الآن</option>
+                    <option value="انتهيت">انتهيت</option>
+
+                </select>
+
+            </form>
+
+            <section
+                class="books-container"
+                id="books-container"
+                aria-label="الكتب المحفوظة"
+            >
+
+                <!-- الكتب الشخصية ستظهر هنا -->
+
+            </section>
+
+        </section>
+
+
+        <!-- إضافة كتاب يدويًا -->
+        <section class="add-book-section" id="add-book">
+
+            <header>
+                <h2>أضيفي كتابًا جديدًا</h2>
+
+                <p>
+                    يمكنك إضافة كتاب غير موجود في نتائج البحث.
+                </p>
+            </header>
+
+            <form id="book-form">
+
+                <label for="book-title">اسم الكتاب</label>
+
+                <input
+                    type="text"
+                    id="book-title"
+                    placeholder="اسم الكتاب"
+                    required
+                >
+
+                <label for="book-author">اسم المؤلف</label>
+
+                <input
+                    type="text"
+                    id="book-author"
+                    placeholder="اسم المؤلف"
+                    required
+                >
+
+                <label for="book-category">تصنيف الكتاب</label>
+
+                <select id="book-category" required>
+
+                    <option value="">اختاري التصنيف</option>
+                    <option value="روايات">روايات</option>
+                    <option value="تاريخ">تاريخ</option>
+                    <option value="فلسفة">فلسفة</option>
+                    <option value="علوم">علوم</option>
+                    <option value="أخرى">أخرى</option>
+
+                </select>
+
+                <label for="book-status">حالة القراءة</label>
+
+                <select id="book-status">
+
+                    <option value="لم أبدأ">لم أبدأ</option>
+                    <option value="أقرأ الآن">أقرأ الآن</option>
+                    <option value="انتهيت">انتهيت</option>
+
+                </select>
+
+                <label for="book-image">رابط غلاف الكتاب</label>
+
+                <input
+                    type="url"
+                    id="book-image"
+                    placeholder="رابط صورة الغلاف (اختياري)"
+                >
+
+                <button type="submit">
+                    إضافة إلى مكتبتي
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- تذييل الموقع -->
+    <footer class="site-footer">
+
+        <p>
+            BookNest © 2026
+            | كل كتاب بداية لعالم جديد
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
